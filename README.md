@@ -423,6 +423,13 @@ const boxed = await photos.select("desk.jpg", {
   crop: true,
 });
 
+// A bottle in front of its gift box, as one object with a crisp edge:
+const product = await photos.select("lot.jpg", {
+  box: [150, 130, 1570, 1630],
+  single: true, // close the line the model leaves where the two meet
+  hardness: 100, // 0 (soft) to 100 (about a pixel); also smooth and shift
+});
+
 // The object's mask is what `erase` takes to remove it:
 const mask = await photos.select("desk.jpg", { points: [[420, 310]], mask: true });
 const without = await photos.erase("desk.jpg", { mask: mask.bytes });

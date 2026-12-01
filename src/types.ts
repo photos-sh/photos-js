@@ -327,6 +327,30 @@ export interface SelectOptions extends OutputOptions, RequestOptions {
   box?: Rect | undefined;
   /** Which of the model's answers: the surest (default), the smallest or the largest. */
   pick?: Open<"auto" | "smallest" | "largest"> | undefined;
+  /**
+   * Treats everything selected as one object. The model can see a bottle in
+   * front of its gift box as two objects and leave a faint line where they
+   * meet, which `hardness` turns into a cut; with `single` that line and
+   * gaps narrower than about 12 pixels on a 2000 pixel photo are closed, and
+   * the inside is made opaque. The outline stays where it was.
+   */
+  single?: boolean | undefined;
+  /**
+   * Irons out ripples in the outline, 0 (the API's default) to 10. From about
+   * 4 it rounds small corners.
+   */
+  smooth?: number | undefined;
+  /**
+   * Moves the outline, in pixels, -10 to 10 (the API's default is 0): inward
+   * when negative, outward when positive.
+   */
+  shift?: number | undefined;
+  /**
+   * Makes the edge crisper: 0 (the API's default, the model's soft edge) to
+   * 100, where it is about a pixel wide. Pair it with `single` when the
+   * selection holds more than one part.
+   */
+  hardness?: number | undefined;
   /** Return the greyscale mask instead of the cutout. */
   mask?: boolean | undefined;
   /** Crop to the object. */

@@ -757,6 +757,19 @@ describe("image methods", () => {
     const boxed = await photos.select(IMAGE, { box: [10, 20, 30, 40], mask: true });
     assert.equal(server.requests[1]?.query.toString(), "box=10%2C20%2C30%2C40&mask=true");
     assert.equal(boxed.score, undefined);
+
+    await photos.select(IMAGE, {
+      box: [10, 20, 30, 40],
+      single: true,
+      smooth: 2,
+      shift: -1.5,
+      hardness: 100,
+      mask: true,
+    });
+    assert.equal(
+      server.requests[2]?.query.toString(),
+      "box=10%2C20%2C30%2C40&single=true&smooth=2&shift=-1.5&hardness=100&mask=true",
+    );
   });
 
   it("restoreFaces returns the faces restored and skipped", async (t) => {
